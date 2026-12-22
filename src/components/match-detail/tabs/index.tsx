@@ -1,1 +1,0 @@
-export { MatchDetailPanel } from './MatchDetailPanel';

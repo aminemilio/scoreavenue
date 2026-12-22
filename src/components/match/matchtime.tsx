@@ -24,7 +24,7 @@ export function MatchTime({ status, minute, startTime, className }: Props) {
   else prefix = date.toLocaleDateString([], { day: 'numeric', month: 'short' }) + ' ';
 
   return (
-    <span className={cn('text-xs', className)} style={{ color: 'var(--text-3)' }}>
+    <span className={cn('text-xs whitespace-nowrap', className)} style={{ color: 'var(--text-3)' }}>
       {prefix}{timeStr}
     </span>
   );

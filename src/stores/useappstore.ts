@@ -29,6 +29,8 @@ interface AppState {
   setSelectedMatchId: (id: number | null) => void;
   allMatches: MatchListItem[];
   setAllMatches: (matches: MatchListItem[]) => void;
+  matchesStatus: 'loading' | 'ready' | 'error';
+  setMatchesStatus: (status: 'loading' | 'ready' | 'error') => void;
 }
 
 export const useAppStore = create<AppState>()(
@@ -58,6 +60,8 @@ export const useAppStore = create<AppState>()(
       setSelectedMatchId: (id) => set({ selectedMatchId: id }),
       allMatches: [] as MatchListItem[],
       setAllMatches: (matches) => set({ allMatches: matches }),
+      matchesStatus: 'loading' as const,
+      setMatchesStatus: (status) => set({ matchesStatus: status }),
     }),
     {
       name: 'sa-app-store-v2',

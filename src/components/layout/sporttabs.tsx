@@ -3,6 +3,7 @@
 import { useAppStore } from '@/stores/useappstore';
 import { useCountrySports } from '@/hooks';
 import { cn } from '@/lib/utils';
+import { isLiveSport } from '@/lib/live-sports';
 
 const SPORT_LABELS: Record<string, string> = {
   football: 'Football', basketball: 'Basketball', tennis: 'Tennis', cricket: 'Cricket',
@@ -37,6 +38,7 @@ export function SportTabs({ matches }: Props) {
           const count = matches.filter((m) => m.sport === sportSlug).length;
           const live = matches.filter((m) => m.sport === sportSlug && isLive(m.status)).length;
           const isActive = activeSport === sportSlug;
+          const supported = isLiveSport(sportSlug);
           return (
             <button
               key={sportSlug}
@@ -44,7 +46,8 @@ export function SportTabs({ matches }: Props) {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all flex-shrink-0"
               style={isActive
                 ? { backgroundColor: 'var(--brand-accent)', color: '#fff' }
-                : { color: 'var(--text-2)' }}
+                : { color: 'var(--text-2)', opacity: supported ? 1 : 0.5 }}
+              title={supported ? undefined : 'Coming soon'}
             >
               <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: isActive ? '#fff' : (SPORT_COLORS[sportSlug] || 'var(--text-3)') }} />
               {SPORT_LABELS[sportSlug] || sportSlug}

@@ -45,6 +45,22 @@ export interface MatchListItem {
   awayScore: number;
   status: MatchStatus;
   minute?: number;
+  /** Display clock from the provider, e.g. "67'" (football) or "Q3 5:32" (basketball). */
+  clock?: string;
   startTime: string;
   events?: MatchEvent[];
+  /** Link to a highlights video page (ScoreBat), when one was matched. */
+  highlightUrl?: string;
+  /** ESPN path this match came from (e.g. "soccer/eng.1"); used to open the detail page. */
+  league?: string;
+  /** 'race' rows (Formula 1) render differently from head-to-head matches. */
+  kind?: 'versus' | 'race';
+  race?: RaceInfo;
+}
+
+export interface RaceInfo {
+  name: string;
+  venue?: string;
+  session: string;
+  podium: Array<{ pos: number; name: string; shortName: string; flag?: string }>;
 }

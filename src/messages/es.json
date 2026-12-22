@@ -1,10 +1,14 @@
 {
-  "nav": { "live": "En Vivo", "all_sports": "Todos los Deportes", "leagues": "Ligas", "favorites": "Favoritos" },
+  "nav": { "live": "En Vivo", "all_sports": "Todos los Deportes", "leagues": "Ligas", "favorites": "Favoritos", "standings": "Clasificación" },
   "filter": { "all": "Todos", "live": "En Vivo", "finished": "Finalizados", "upcoming": "Próximos" },
   "match": { "live": "EN VIVO", "ft": "FIN", "ht": "MEDIO TIEMPO", "vs": "VS" },
-  "detail": { "overview": "Resumen", "statistics": "Estadísticas", "lineups": "Alineaciones", "standings": "Clasificación", "h2h": "H2H", "ai_analysis": "Análisis IA" },
+  "detail": { "overview": "Resumen", "statistics": "Estadísticas", "lineups": "Alineaciones", "standings": "Clasificación", "h2h": "H2H", "ai_analysis": "Análisis IA", "timeline": "Cronología", "substitutes": "Suplentes", "starting_xi": "Once inicial", "not_available": "No disponible para este partido", "back": "Volver" },
   "country": { "select": "Elige tu país", "primary_sport": "Principal:" },
+  "standings": { "title": "Clasificación", "p": "PJ", "w": "G", "d": "E", "l": "P", "gd": "DG", "pts": "Pts", "pct": "% vict.", "team": "Equipo", "unavailable": "La clasificación no está disponible ahora." },
   "search": { "placeholder": "Buscar equipos, partidos..." },
   "date": { "today": "Hoy", "yesterday": "Ayer", "tomorrow": "Mañana" },
-  "common": { "loading": "Cargando...", "error": "Error", "no_data": "Sin datos" }
+  "common": { "loading": "Cargando...", "error": "Error", "no_data": "Sin datos",
+ "coming_soon": "Próximamente para este deporte",
+ "load_error": "No se pudieron cargar los marcadores. Reintentando automáticamente...",
+ "highlights": "Resumen" }
 }

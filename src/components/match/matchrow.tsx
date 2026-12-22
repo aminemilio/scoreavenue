@@ -1,24 +1,30 @@
 'use client';
 
-import { MatchScore } from './matchscore';
 import { MatchTime } from './matchtime';
 import { TeamLogo } from './teamlogo';
 import { FavoriteButton } from './favoritebutton';
 import { useFavorites } from '@/hooks/usefavorites';
+import { useRouter } from 'next/navigation';
+import { useLocale } from '@/hooks/usetranslation';
 
 function isLive(status: string) {
   return status === 'live' || status === 'ht' || status === 'et' || status === 'pen';
 }
 
+interface TeamData { name: string; shortName: string; logo?: string; primaryColor: string }
+
 interface MatchRowData {
   id: number;
-  homeTeam: { name: string; shortName: string; logo?: string; primaryColor: string };
-  awayTeam: { name: string; shortName: string; logo?: string; primaryColor: string };
+  homeTeam: TeamData;
+  awayTeam: TeamData;
   homeScore: number;
   awayScore: number;
   status: string;
   minute?: number;
+  clock?: string;
+  highlightUrl?: string;
   startTime: string;
+  league?: string;
 }
 
 interface Props {
@@ -26,55 +32,92 @@ interface Props {
   onClick?: () => void;
 }
 
+const FINISHED: Record<string, string> = { ft: 'FT', aet: 'AET' };
+const NOT_PLAYED: Record<string, string> = { postp: 'PP', canc: 'CANC', abnd: 'ABD' };
+
 export function MatchRow({ match, onClick }: Props) {
   const live = isLive(match.status);
+  const finished = match.status in FINISHED;
+  const notPlayed = match.status in NOT_PLAYED;
+  const showScore = live || finished;
   const { isFavorite, toggleFavorite } = useFavorites();
+  const router = useRouter();
+  const locale = useLocale();
+  const open = onClick ?? (match.league ? () => router.push(`/${locale}/match/${match.id}?l=${encodeURIComponent(match.league!)}`) : undefined);
+
+  const scoreColor = live ? 'var(--live)' : 'var(--text)';
+  const homeWins = finished && match.homeScore > match.awayScore;
+  const awayWins = finished && match.awayScore > match.homeScore;
 
   return (
     <div
-      onClick={onClick}
-      className="group relative flex items-center gap-2 pl-3 pr-3 py-2.5 border-b cursor-pointer transition-colors hover:bg-[var(--surface)]"
+      onClick={open}
+      onKeyDown={(e) => { if (open && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } }}
+      role={open ? 'link' : undefined}
+      tabIndex={open ? 0 : undefined}
+      className={`group relative flex items-stretch gap-3 pl-3 pr-2 py-2 border-b transition-colors hover:bg-[var(--surface-2)] ${open ? 'cursor-pointer' : ''}`}
       style={{ borderColor: 'var(--border)' }}
     >
-      <span
-        className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-        style={{ backgroundColor: match.homeTeam.primaryColor }}
-        aria-hidden="true"
-      />
-
-      <div className="w-11 flex-shrink-0 flex items-center justify-center">
+      {/* status / time */}
+      <div className="w-14 flex-shrink-0 flex flex-col items-center justify-center text-center leading-tight whitespace-nowrap">
         {live ? (
-          <div className="flex flex-col items-center gap-0.5">
-            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: 'var(--live)' }} />
-            <span className="text-[10px] font-bold tabular-nums" style={{ color: 'var(--live)' }}>
-              {match.minute ?? 0}&apos;
+          <>
+            <span className="text-[11px] font-bold tabular-nums" style={{ color: 'var(--live)' }}>
+              {match.status === 'ht' ? 'HT' : match.clock || `${match.minute ?? 0}'`}
             </span>
-          </div>
+            <span className="mt-0.5 w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: 'var(--live)' }} />
+          </>
+        ) : finished ? (
+          <span className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>{FINISHED[match.status]}</span>
+        ) : notPlayed ? (
+          <span className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>{NOT_PLAYED[match.status]}</span>
         ) : (
-          <MatchTime startTime={match.startTime} status={match.status} />
+          <MatchTime startTime={match.startTime} status={match.status} className="text-[11px] font-medium" />
         )}
       </div>
 
-      <div className="flex-1 min-w-0 flex items-center gap-2">
-        <TeamLogo src={match.homeTeam.logo} name={match.homeTeam.name} shortName={match.homeTeam.shortName} color={match.homeTeam.primaryColor} size="sm" />
-        <span className="text-sm truncate" style={{ color: 'var(--text)' }}>
-          {match.homeTeam.shortName || match.homeTeam.name}
-        </span>
+      {/* teams (stacked) */}
+      <div className="flex-1 min-w-0 flex flex-col justify-center gap-1.5 py-0.5">
+        {[{ t: match.homeTeam, win: homeWins, lose: awayWins }, { t: match.awayTeam, win: awayWins, lose: homeWins }].map(({ t, win, lose }, i) => (
+          <div key={i} className="flex items-center gap-2 min-w-0">
+            <TeamLogo src={t.logo} name={t.name} shortName={t.shortName} color={t.primaryColor} size="sm" />
+            <span
+              className="text-sm truncate"
+              style={{ color: lose ? 'var(--text-2)' : 'var(--text)', fontWeight: win ? 700 : 500 }}
+            >
+              {t.name}
+            </span>
+          </div>
+        ))}
       </div>
 
-      <div className="px-2">
-        <MatchScore homeScore={match.homeScore} awayScore={match.awayScore} status={match.status} size="sm" />
+      {/* scores (stacked, aligned with the teams) */}
+      <div className="w-8 flex-shrink-0 flex flex-col justify-center gap-1.5 py-0.5 text-right tabular-nums text-sm font-bold">
+        {showScore ? (
+          <>
+            <span style={{ color: scoreColor, opacity: awayWins ? 0.6 : 1 }}>{match.homeScore}</span>
+            <span style={{ color: scoreColor, opacity: homeWins ? 0.6 : 1 }}>{match.awayScore}</span>
+          </>
+        ) : null}
       </div>
 
-      <div className="flex-1 min-w-0 flex items-center gap-2 justify-end">
-        <span className="text-sm truncate text-right" style={{ color: 'var(--text)' }}>
-          {match.awayTeam.shortName || match.awayTeam.name}
-        </span>
-        <TeamLogo src={match.awayTeam.logo} name={match.awayTeam.name} shortName={match.awayTeam.shortName} color={match.awayTeam.primaryColor} size="sm" />
-      </div>
-
-      <div className="w-7 flex-shrink-0 flex justify-end">
+      {/* actions */}
+      <div className="w-9 flex-shrink-0 flex flex-col items-center justify-center gap-1">
         <FavoriteButton isFavorite={isFavorite(match.id)} onToggle={() => toggleFavorite(match.id)} />
+        {match.highlightUrl && (
+          <a
+            href={match.highlightUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="text-[9px] font-bold leading-none px-1 py-0.5 rounded border hover:opacity-80"
+            style={{ color: 'var(--brand-accent)', borderColor: 'var(--brand-accent)' }}
+            aria-label="Highlights"
+            title="Highlights"
+          >
+            ▶
+          </a>
+        )}
       </div>
     </div>
   );

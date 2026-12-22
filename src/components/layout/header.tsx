@@ -1,11 +1,14 @@
 'use client';
 
 import { useAppStore } from '@/stores/useappstore';
+import Link from 'next/link';
 import { Logo } from './logo';
+import { useLocale } from '@/hooks/usetranslation';
 
 export function Header() {
   const setSidebarOpen = useAppStore((s) => s.setSidebarOpen);
   const sidebarOpen = useAppStore((s) => s.sidebarOpen);
+  const locale = useLocale();
   const liveCount = useAppStore((s) => s.liveCount);
   const theme = useAppStore((s) => s.theme);
   const toggleTheme = useAppStore((s) => s.toggleTheme);
@@ -28,7 +31,7 @@ export function Header() {
             <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
         </button>
-        <Logo className="text-lg" variant="light" />
+        <Link href={`/${locale}`} aria-label="ScoreAvenue"><Logo className="text-lg" variant="light" /></Link>
       </div>
 
       <div className="flex items-center gap-3">

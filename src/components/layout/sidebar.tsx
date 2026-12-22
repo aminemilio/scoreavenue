@@ -4,8 +4,8 @@ import { useAppStore } from '@/stores/useappstore';
 import { useMediaQuery, BREAKPOINTS } from '@/hooks';
 import { cn } from '@/lib/utils';
 import { getCountryConfig } from '@/lib/country-sports';
-import { useTranslations } from '@/hooks/usetranslation';
-import { Logo } from './logo';
+import { useTranslations, useLocale } from '@/hooks/usetranslation';
+import { useRouter, usePathname } from 'next/navigation';
 
 interface Props { onOpenCountryModal: () => void; }
 
@@ -51,6 +51,10 @@ function NavItem({ icon, label, active, badge, badgeVariant, onClick }: {
 
 export function Sidebar({ onOpenCountryModal }: Props) {
   const t = useTranslations();
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  const go = (path: string) => { router.push(`/${locale}${path}`); if (!isDesktop) setSidebarOpen(false); };
   const isDesktop = useMediaQuery(BREAKPOINTS.lg);
   const sidebarOpen = useAppStore((s) => s.sidebarOpen);
   const setSidebarOpen = useAppStore((s) => s.setSidebarOpen);
@@ -83,9 +87,6 @@ export function Sidebar({ onOpenCountryModal }: Props) {
         )}
         style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
       >
-        <div className="flex items-center px-5 py-4 border-b flex-shrink-0" style={{ borderColor: 'var(--border)' }}>
-          <Logo className="text-lg" />
-        </div>
 
         <div className="flex-1 overflow-y-auto py-2">
           <div className="px-5 pt-4 pb-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>
@@ -96,19 +97,29 @@ export function Sidebar({ onOpenCountryModal }: Props) {
             label={t('nav.live')}
             badge={String(liveCount)}
             badgeVariant="live"
-            onClick={() => {}}
+            active={pathname?.endsWith('/live')}
+            onClick={() => go('/live')}
           />
 
           <NavItem
             icon={<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18l-6-3-6 3Z" /></svg>}
             label="News"
-            onClick={() => { if (!isDesktop) setSidebarOpen(false); }}
+            active={pathname?.endsWith('/news')}
+            onClick={() => go('/news')}
+          />
+
+          <NavItem
+            icon={<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" /></svg>}
+            label={t('nav.standings')}
+            active={pathname?.endsWith('/standings')}
+            onClick={() => go('/standings')}
           />
 
           <NavItem
             icon={<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>}
             label={t('nav.favorites')}
-            onClick={() => { if (!isDesktop) setSidebarOpen(false); }}
+            active={pathname?.endsWith('/favorites')}
+            onClick={() => go('/favorites')}
           />
 
           <div className="px-5 pt-5 pb-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>Sports</div>
@@ -121,8 +132,8 @@ export function Sidebar({ onOpenCountryModal }: Props) {
                 </svg>
               }
               label={SPORT_LABELS[slug] || slug}
-              active={activeSport === slug}
-              onClick={() => { setActiveSport(slug); if (!isDesktop) setSidebarOpen(false); }}
+              active={activeSport === slug && !!pathname && pathname.replace(/\/$/, '').split('/').length <= 2}
+              onClick={() => { setActiveSport(slug); go(''); }}
             />
           ))}
 

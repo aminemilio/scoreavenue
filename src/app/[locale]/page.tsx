@@ -5,10 +5,11 @@ import { useMatches } from '@/hooks';
 import { MatchRow, LeagueSection } from '@/components/match';
 import { useAppStore } from '@/stores/useappstore';
 import { useState, useMemo } from 'react';
+import { isLiveSport } from '@/lib/live-sports';
 
 export default function HomePage() {
   const t = useTranslations();
-  const { matches, isLoading, filter, setFilter, date, setDate } = useMatches();
+  const { matches, isLoading, isError, filter } = useMatches();
   const activeSport = useAppStore(s => s.activeSport);
   const [search, setSearch] = useState('');
 
@@ -45,7 +46,11 @@ export default function HomePage() {
         />
       </div>
       <div className="flex-1 overflow-y-auto">
-        {isLoading ? (
+        {!isLiveSport(activeSport) ? (
+          <div className="flex flex-col items-center justify-center py-20 text-[var(--text-3)]">
+            <p className="text-sm">{t('common.coming_soon')}</p>
+          </div>
+        ) : isLoading ? (
           <div className="space-y-0">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="flex items-center gap-3 px-4 py-3 border-b border-[var(--surface-2)]">
@@ -55,6 +60,10 @@ export default function HomePage() {
                 <div className="flex-1 h-3.5 bg-[var(--surface-2)] rounded animate-pulse" />
               </div>
             ))}
+          </div>
+        ) : isError ? (
+          <div className="flex flex-col items-center justify-center py-20 text-[var(--text-3)]">
+            <p className="text-sm">{t('common.load_error')}</p>
           </div>
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-[var(--text-3)]">

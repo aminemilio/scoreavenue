@@ -1,10 +1,14 @@
 {
-  "nav": { "live": "مباشر", "all_sports": "كل الرياضات", "leagues": "الدوريات", "favorites": "المفضلات" },
+  "nav": { "live": "مباشر", "all_sports": "كل الرياضات", "leagues": "الدوريات", "favorites": "المفضلات", "standings": "الترتيب" },
   "filter": { "all": "الكل", "live": "مباشر", "finished": "منتهية", "upcoming": "قادمة" },
   "match": { "live": "مباشر", "ft": "نهاية", "ht": "استراحة", "vs": "ضد" },
-  "detail": { "overview": "نظرة عامة", "statistics": "إحصائيات", "lineups": "التشكيلة", "standings": "الترتيب", "h2h": "مواجهات سابقة", "ai_analysis": "تحليل الذكاء الاصطناعي" },
+  "detail": { "overview": "نظرة عامة", "statistics": "إحصائيات", "lineups": "التشكيلة", "standings": "الترتيب", "h2h": "مواجهات سابقة", "ai_analysis": "تحليل الذكاء الاصطناعي", "timeline": "الأحداث", "substitutes": "البدلاء", "starting_xi": "التشكيلة الأساسية", "not_available": "غير متوفر لهذه المباراة", "back": "رجوع" },
   "country": { "select": "اختر بلدك", "primary_sport": "الرئيسي:" },
+  "standings": { "title": "الترتيب", "p": "لعب", "w": "فاز", "d": "تعادل", "l": "خسر", "gd": "فارق", "pts": "نقاط", "pct": "% الفوز", "team": "الفريق", "unavailable": "الترتيب غير متاح حاليًا." },
   "search": { "placeholder": "ابحث عن فرق، مباريات..." },
   "date": { "today": "اليوم", "yesterday": "أمس", "tomorrow": "غداً" },
-  "common": { "loading": "جارٍ التحميل...", "error": "خطأ", "no_data": "لا توجد بيانات" }
+  "common": { "loading": "جارٍ التحميل...", "error": "خطأ", "no_data": "لا توجد بيانات",
+ "coming_soon": "قريباً لهذه الرياضة",
+ "load_error": "تعذر تحميل النتائج. جارٍ إعادة المحاولة تلقائياً...",
+ "highlights": "الملخص" }
 }

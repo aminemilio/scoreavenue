@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState } from 'react';
 import { useAppStore } from '@/stores/useappstore';
 import { getFeaturedLeagues } from '@/lib/country-sports';
 import type { MatchListItem, MatchStatus } from '@/types';
@@ -153,7 +153,7 @@ const DEFAULT_TEAMS = [
   { name: 'Team D', short: 'TMD', color: '#888888' },
 ];
 
-function generateMatches(): MatchListItem[] {
+export function generateMatches(): MatchListItem[] {
   const matches: MatchListItem[] = [];
   let id = 1;
   const now = new Date();
@@ -220,49 +220,22 @@ function generateMatches(): MatchListItem[] {
   return matches;
 }
 
-function isSameRelativeDay(iso: string, dateKey: string): boolean {
-  const d = new Date(iso);
-  const now = new Date();
-  const startOfDay = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
-  const dayDiff = Math.round((startOfDay(d) - startOfDay(now)) / 86400000);
-  if (dateKey === 'today') return dayDiff === 0;
-  if (dateKey === 'yesterday') return dayDiff === -1;
-  if (dateKey === 'tomorrow') return dayDiff === 1;
-  return d.toISOString().split('T')[0] === dateKey;
-}
-
 export function useMatches() {
   const allMatches = useAppStore((s) => s.allMatches);
-  const setAllMatches = useAppStore((s) => s.setAllMatches);
+  const matchesStatus = useAppStore((s) => s.matchesStatus);
   const activeFilter = useAppStore((s) => s.activeFilter);
   const setActiveFilter = useAppStore((s) => s.setActiveFilter);
   const activeDate = useAppStore((s) => s.activeDate);
   const setActiveDate = useAppStore((s) => s.setActiveDate);
-  const setLiveCount = useAppStore((s) => s.setLiveCount);
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    if (allMatches.length === 0) {
-      setAllMatches(generateMatches());
-    }
-  }, [allMatches.length, setAllMatches]);
-
-  useEffect(() => {
-    const count = allMatches.filter((m) => m.status === 'live' || m.status === 'ht').length;
-    setLiveCount(count);
-  }, [allMatches, setLiveCount]);
-
-  const dateFiltered = useMemo(
-    () => allMatches.filter((m) => isSameRelativeDay(m.startTime, activeDate)),
-    [allMatches, activeDate]
-  );
-
-  const isLoading = allMatches.length === 0;
-
+  // Data is fetched once by <MatchesLoader /> (mounted in AppLayout) and already
+  // covers the selected date, so this hook is a plain read of the shared store.
   return {
-    matches: dateFiltered,
+    matches: allMatches,
     allMatches,
-    isLoading,
+    isLoading: matchesStatus === 'loading',
+    isError: matchesStatus === 'error' && allMatches.length === 0,
     filter: activeFilter as MatchFilter,
     setFilter: setActiveFilter,
     date: activeDate,

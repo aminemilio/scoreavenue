@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { MatchRow } from './matchrow';
+import { RaceRow } from './racerow';
 
 interface Props {
   leagueName: string;
@@ -14,6 +15,11 @@ interface Props {
     awayScore: number;
     status: string;
     minute?: number;
+    clock?: string;
+    highlightUrl?: string;
+    league?: string;
+    kind?: 'versus' | 'race';
+    race?: { name: string; venue?: string; session: string; podium: Array<{ pos: number; name: string; shortName: string }> };
     startTime: string;
   }>;
 }
@@ -46,7 +52,7 @@ export function LeagueSection({ leagueName, matches }: Props) {
         </span>
       </button>
       {!collapsed && matches.map((match) => (
-        <MatchRow key={match.id} match={match} />
+        match.kind === 'race' ? <RaceRow key={match.id} match={match} /> : <MatchRow key={match.id} match={match} />
       ))}
     </div>
   );

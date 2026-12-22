@@ -1,10 +1,14 @@
 {
-  "nav": { "live": "Live", "all_sports": "All Sports", "leagues": "Leagues", "favorites": "Favorites" },
+  "nav": { "live": "Live", "all_sports": "All Sports", "leagues": "Leagues", "favorites": "Favorites", "standings": "Standings" },
   "filter": { "all": "All", "live": "Live", "finished": "Finished", "upcoming": "Upcoming" },
   "match": { "live": "LIVE", "ft": "FT", "ht": "HALF TIME", "vs": "VS" },
-  "detail": { "overview": "Overview", "statistics": "Statistics", "lineups": "Lineups", "standings": "Standings", "h2h": "H2H", "ai_analysis": "AI Analysis" },
+  "detail": { "overview": "Overview", "statistics": "Statistics", "lineups": "Lineups", "standings": "Standings", "h2h": "H2H", "ai_analysis": "AI Analysis", "timeline": "Timeline", "substitutes": "Substitutes", "starting_xi": "Starting XI", "not_available": "Not available for this match", "back": "Back" },
   "country": { "select": "Select your country", "primary_sport": "Primary:" },
+  "standings": { "title": "Standings", "p": "P", "w": "W", "d": "D", "l": "L", "gd": "GD", "pts": "Pts", "pct": "Win %", "team": "Team", "unavailable": "Standings are not available right now." },
   "search": { "placeholder": "Search teams, matches..." },
   "date": { "today": "Today", "yesterday": "Yesterday", "tomorrow": "Tomorrow" },
-  "common": { "loading": "Loading...", "error": "Error", "no_data": "No data" }
+  "common": { "loading": "Loading...", "error": "Error", "no_data": "No data",
+ "coming_soon": "Coming soon for this sport",
+ "load_error": "Could not load scores. Retrying automatically...",
+ "highlights": "Highlights" }
 }

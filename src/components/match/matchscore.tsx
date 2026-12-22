@@ -9,6 +9,13 @@ interface Props { homeScore: number; awayScore: number; status: string; size?: '
 const sizeMap = { sm: 'text-sm', md: 'text-base', lg: 'text-2xl', xl: 'text-4xl' };
 
 export function MatchScore({ homeScore, awayScore, status, size = 'md', className }: Props) {
+  if (status === 'postp' || status === 'canc' || status === 'abnd') {
+    return (
+      <div className={cn('text-center tabular-nums', sizeMap[size], className)}>
+        <span className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-3)' }}>{status === 'postp' ? 'PP' : status === 'canc' ? 'CANC' : 'ABD'}</span>
+      </div>
+    );
+  }
   const isUpcoming = status === 'ns' || status === 'upcoming';
   const live = isLive(status);
 

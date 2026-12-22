@@ -1,3 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
   :root {
     --bg: #F4F6F9;
     --surface: #FFFFFF;
@@ -28,3 +39,46 @@
     --header-bg: #0B132B;
     --header-text: #FFFFFF;
     --header-text-muted: #94A3B8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden transition-colors duration-200;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  ::selection {
+    background-color: var(--live);
+    color: #FFFFFF;
+  }
+
+  ::-webkit-scrollbar { @apply w-1.5 h-1.5; }
+  ::-webkit-scrollbar-track { background-color: var(--surface); }
+  ::-webkit-scrollbar-thumb { background-color: var(--border); @apply rounded-full; }
+
+  :focus-visible {
+    outline: 2px solid var(--live);
+    outline-offset: 2px;
+    @apply rounded;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+}

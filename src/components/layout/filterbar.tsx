@@ -18,7 +18,7 @@ export function FilterBar() {
   ];
 
   return (
-    <div className="flex items-center gap-2 px-4 py-3 bg-[var(--surface)] border-b border-[var(--border)] overflow-x-auto">
+    <div className="flex items-center gap-2 px-3 py-2.5 overflow-x-auto scrollbar-none">
       {filters.map(f => (
         <button
           key={f.key}
